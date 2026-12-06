@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUN ミニゲーム広場｜スキマ時間で脳が溶ける無料バカゲー集</title>
+  <meta name="description" content="登録不要・完全無料！スマホ1本指で遊べるシュールなミニゲーム。" />
+
+  <!-- SNS拡散用 OGP設定 -->
+  <meta property="og:title" content="SUN ミニゲーム広場｜スキマ時間で脳が溶ける無料バカゲー集" />
+  <meta property="og:description" content="登録不要・完全無料！銀河皇帝カツラ大王を倒せるか？スマホで今すぐ遊べる無料ミニゲーム。" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      --bg: #fdfbf2;
+      --card: #ffffff;
+      --ink: #2c251d;
+      --sub: #6b5e4c;
+      --red: #d93829;
+      --green: #2e8b57;
+      --gold: #e69d00;
+      --border: #e5dec9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--red), #b8291c);
+      color: #fff;
+      text-align: center;
+      padding: 24px 16px 20px;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: var(--gold);
+      color: #2c1a00;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    header p {
+      font-size: 13px;
+      opacity: 0.95;
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* 広告スペース */
+    .ad-box {
+      background: #f4f0e1;
+      border: 1px dashed #c8bfa3;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      margin: 14px 0;
+      min-height: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ad-label {
+      font-size: 10px;
+      color: #998f76;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--sub);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 16px;
+      background: var(--red);
+      border-radius: 3px;
+    }
+
+    /* ゲームカード */
+    .game-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .game-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 0 var(--border);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .game-card:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .game-card.featured {
+      border-color: var(--red);
+      box-shadow: 0 4px 0 #e0a9a3;
+      background: linear-gradient(to right, #fff, #fff8f7);
+    }
+
+    .game-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      flex-shrink: 0;
+      border: 2px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .icon-okura { background: #e3f5e8; }
+    .icon-bin { background: #f5efe2; }
+    .icon-hage { background: #e8eefc; }
+    .icon-menko { background: #fde8e6; }
+
+    .game-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .tag-vol {
+      background: #eee8d5;
+      color: #5c523c;
+    }
+
+    .tag-quick {
+      background: #e3f5e8;
+      color: #1e6b3d;
+    }
+
+    .tag-hot {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .game-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .game-desc {
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    .play-btn {
+      background: var(--green);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .featured .play-btn {
+      background: var(--red);
+    }
+
+    /* シェアセクション */
+    .share-box {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    .share-box p {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .share-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .share-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .btn-x {
+      background: #0f1419;
+    }
+
+    .btn-line {
+      background: #06c755;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #8c806a;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge-top">登録不要・完全無料・ブラウザ即プレイ</span>
+    <h1>🎮 SUN ミニゲーム広場</h1>
+    <p>ちょっとひといき。昭和シュールな暇つぶし</p>
+  </header>
+
+  <main class="container">
+
+    <!-- 広告枠①（忍者AdMaxのコードをこの中に貼る） -->
+    <div class="ad-box">
+      <span class="ad-label">SPONSORED LINK</span>
+      <!-- ▼ここに忍者AdMaxの広告タグを貼り付け▼ -->
+      <div style="font-size:11px; color:#aaa;">（広告スペース①）</div>
+      <!-- ▲ここまで▲ -->
+    </div>
+
+    <div class="section-title">まずはサクッと3分で全クリ！（全5ステージ）</div>
+
+    <div class="game-list">
+      <!-- 第1弾：オクラたたき -->
+      <a href="https://okura-tataki.vercel.app/" class="game-card">
+        <div class="game-icon icon-okura">🥒</div>
+        <div class="game-info">
+          <div class="tag-row">
+            <span class="tag tag-vol">第1弾</span>
+            <span class="tag tag-quick">全5ステージ・約2分</span>
+          </div>
+          <div class="game-title">オクラたたき</div>
+          <div class="game-desc">ヒゲオクラを連打で開墾！イモムシ注意の爽快モグラ叩き。</div>
+        </div>
+        <div class="play-btn">遊ぶ ▶</div>
+      </a>
+
+      <!-- 第2弾：ビンボール -->
+      <a href="https://bin-ball.vercel.app/" class="game-card">
+        <div class="game-icon icon-bin">🧹</div>
+        <div class="game-info">
+          <div class="tag-row">
+            <span class="tag tag-vol">第2弾</span>
+            <span class="tag tag-quick">全5ステージ・約3分</span>
+          </div>
+          <div class="game-title">ビンボール</div>
+          <div class="game-desc">破れ障子にホウキと空き缶！昭和貧乏ピンボール。</div>
+        </div>
+        <div class="play-btn">遊ぶ ▶</div>
+      </a>
+
+      <!-- 第3弾：ハゲリング -->
+      <a href="https://hagering.vercel.app/" class="game-card">
+        <div class="game-icon icon-hage">👴</div>
+        <div class="game-info">
+          <div class="tag-row">
+            <span class="tag tag-vol">第3弾</span>
+            <span class="tag tag-quick">全5ステージ・約3分</span>
+          </div>
+          <div class="game-title">ハゲリング</div>
+          <div class="game-desc">ツルツル加速で銀河皇帝カツラ大王を倒し増毛100%を目指せ！</div>
+        </div>
+        <div class="play-btn">遊ぶ ▶</div>
+      </a>
+    </div>
+
+    <div class="section-title">ガッツリ沼る本格バトル（全15ステージ＆図鑑100枚）</div>
+
+    <div class="game-list">
+      <!-- 第4弾：情熱のフラ・メンコ -->
+      <a href="https://jonetsu-flamenko-dhvt.vercel.app/" class="game-card featured">
+        <div class="game-icon icon-menko">🔥</div>
+        <div class="game-info">
+          <div class="tag-row">
+            <span class="tag tag-vol">第4弾・大作</span>
+            <span class="tag tag-hot">一番人気！図鑑100枚</span>
+          </div>
+          <div class="game-title">情熱のフラ・メンコ</div>
+          <div class="game-desc">赤芯タイミングで会心の一撃！全15ステージ制覇＆札コンプ。</div>
+        </div>
+        <div class="play-btn">挑戦 ▶</div>
+      </a>
+    </div>
+
+    <!-- 広告枠②（遊び終わった後に一番クリックされやすい位置） -->
+    <div class="ad-box">
+      <span class="ad-label">SPONSORED LINK</span>
+      <!-- ▼ここに忍者AdMaxの広告タグを貼り付け▼ -->
+      <div style="font-size:11px; color:#aaa;">（広告スペース②）</div>
+      <!-- ▲ここまで▲ -->
+    </div>
+
+    <!-- SNSシェア拡散ボックス -->
+    <div class="share-box">
+      <p>📣 面白かったら友達や同僚にも教えてあげて！</p>
+      <div class="share-buttons">
+        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer" class="share-btn btn-x">
+          𝕏 ポストする
+        </a>
+        <a id="share-line" href="#" target="_blank" rel="noopener noreferrer" class="share-btn btn-line">
+          LINEで送る
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    &copy; SUN Inc. / SUN ミニゲームシリーズ
+  </footer>
+
+  <script>
+    // 現在の公開URLを自動取得してXとLINEのシェアリンクを生成
+    const pageUrl = encodeURIComponent(window.location.href);
+    const shareText = encodeURIComponent("スキマ時間に遊べる無料ミニゲーム『SUN ミニゲーム広場』がシュールすぎて沼る😂 銀河皇帝カツラ大王倒せるか挑戦してみて！");
+    document.getElementById("share-x").href = `https://twitter.com/intent/tweet?text=${shareText}&url=${pageUrl}`;
+    document.getElementById("share-line").href = `https://social-plugins.line.me/lineit/share?url=${pageUrl}`;
+  </script>
+
+</body>
+</html>
